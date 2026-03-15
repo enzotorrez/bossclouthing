@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pedidos | Boss Clothing</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>BOSS CLOTHING</h1>
+      <p>Painel simples de pedidos</p>
+    </div>
+
+    <nav class="nav-links">
+      <a href="/">Loja</a>
+      <a href="/pedidos.html">Pedidos</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <div class="page-card">
+      <h1>Pedidos salvos</h1>
+      <p>Veja os pedidos feitos na loja Boss Clothing.</p>
+      <button onclick="carregarPedidos()">Carregar pedidos</button>
+
+      <div id="lista-pedidos" style="margin-top: 20px;"></div>
+    </div>
+  </main>
+
+  <script>
+    async function carregarPedidos() {
+      try {
+        const response = await fetch("/pedidos");
+        const pedidos = await response.json();
+
+        const lista = document.getElementById("lista-pedidos");
+        lista.innerHTML = "";
+
+        if (!pedidos.length) {
+          lista.innerHTML = "<p>Nenhum pedido encontrado.</p>";
+          return;
+        }
+
+        pedidos.reverse().forEach((pedido) => {
+          const div = document.createElement("div");
+          div.classList.add("order-card");
+
+          const itensHtml = pedido.itens
+            .map(item => `<li>${item.name} - Qtd: ${item.quantity} - R$ ${(item.price * item.quantity).toFixed(2)}</li>`)
+            .join("");
+
+          div.innerHTML = `
+            <h3>Pedido #${pedido.id}</h3>
+            <p><strong>Cliente:</strong> ${pedido.cliente.nome}</p>
+            <p><strong>Email:</strong> ${pedido.cliente.email}</p>
+            <p><strong>Total:</strong> R$ ${Number(pedido.total).toFixed(2)}</p>
+            <p><strong>Data:</strong> ${new Date(pedido.data).toLocaleString("pt-BR")}</p>
+            <div class="status">${pedido.status}</div>
+            <ul class="order-items">${itensHtml}</ul>
+          `;
+
+          lista.appendChild(div);
+        });
+      } catch (error) {
+        console.error(error);
+        document.getElementById("lista-pedidos").innerHTML = "<p>Erro ao carregar pedidos.</p>";
+      }
+    }
+  </script>
+</body>
+</html>

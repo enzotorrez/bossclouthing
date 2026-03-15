@@ -1,0 +1,829 @@
+>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boss Clouting</title>
+  <style>
+    :root {
+      --bg: #0b0b0b;
+      --bg-secondary: #141414;
+      --card: #1a1a1a;
+      --card-hover: #202020;
+      --silver: #c0c0c0;
+      --silver-light: #e0e0e0;
+      --text: #f5f5f5;
+      --muted: #aaaaaa;
+      --border: #333;
+      --accent: linear-gradient(90deg, #6f6f6f, #c0c0c0, #8f8f8f);
+      --danger: #a30000;
+      --danger-hover: #c50000;
+      --success: #1f9d55;
+      --success-hover: #24b763;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --radius: 18px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at top, rgba(192, 192, 192, 0.08), transparent 25%),
+        linear-gradient(180deg, #080808, #111111 40%, #0b0b0b 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(10, 10, 10, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(192, 192, 192, 0.15);
+    }
+
+    .header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .brand h1 {
+      font-size: 2rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--silver-light);
+      text-shadow: 0 0 14px rgba(192, 192, 192, 0.18);
+    }
+
+    .brand p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+    }
+
+    .cart-badge {
+      background: var(--accent);
+      color: black;
+      font-weight: bold;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 30px 22px 10px;
+    }
+
+    .hero-box {
+      background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(192,192,192,0.08));
+      border: 1px solid rgba(192, 192, 192, 0.12);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-box h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      color: var(--silver-light);
+    }
+
+    .hero-box p {
+      color: #d2d2d2;
+      line-height: 1.6;
+      max-width: 800px;
+    }
+
+    .main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px 22px 40px;
+      display: grid;
+      grid-template-columns: 2.1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .products-area,
+    .cart-area {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(192, 192, 192, 0.08);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-header {
+      padding: 22px 22px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .section-header h3 {
+      font-size: 1.5rem;
+      color: var(--silver-light);
+    }
+
+    .controls {
+      padding: 20px 22px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .controls input,
+    .controls select,
+    .product select,
+    .product input[type="number"] {
+      background: #111;
+      border: 1px solid var(--border);
+      color: white;
+      padding: 12px 14px;
+      border-radius: 12px;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .controls input:focus,
+    .controls select:focus,
+    .product select:focus,
+    .product input[type="number"]:focus {
+      border-color: var(--silver);
+      box-shadow: 0 0 0 3px rgba(192, 192, 192, 0.08);
+    }
+
+    .controls input {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .products-grid {
+      padding: 0 22px 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .product {
+      background: linear-gradient(180deg, #171717, #131313);
+      border: 1px solid rgba(192, 192, 192, 0.1);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .product:hover {
+      transform: translateY(-5px);
+      background: linear-gradient(180deg, #1b1b1b, #151515);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .product-image {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      display: block;
+      background: #0d0d0d;
+      border-bottom: 1px solid rgba(192, 192, 192, 0.08);
+    }
+
+    .product-content {
+      padding: 16px;
+    }
+
+    .product-category {
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .product h4 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .product-description {
+      color: #cfcfcf;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      margin-bottom: 12px;
+      min-height: 44px;
+    }
+
+    .product-price {
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: var(--silver-light);
+      margin-bottom: 14px;
+    }
+
+    .product-options {
+      display: grid;
+      grid-template-columns: 1fr 100px;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .product label {
+      display: block;
+      margin-bottom: 6px;
+      color: #d8d8d8;
+      font-size: 0.9rem;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--accent);
+      color: black;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .cart-area {
+      position: sticky;
+      top: 95px;
+      padding-bottom: 18px;
+    }
+
+    .cart-content {
+      padding: 18px 22px 0;
+    }
+
+    .cart-empty {
+      color: var(--muted);
+      background: rgba(255,255,255,0.02);
+      border: 1px dashed rgba(192,192,192,0.15);
+      padding: 18px;
+      border-radius: 14px;
+      text-align: center;
+    }
+
+    .cart-items {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .cart-item {
+      background: #151515;
+      border: 1px solid rgba(192,192,192,0.08);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .cart-item-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: start;
+      margin-bottom: 8px;
+    }
+
+    .cart-item-title {
+      font-weight: bold;
+      color: var(--text);
+    }
+
+    .cart-item-remove {
+      background: var(--danger);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .cart-item-remove:hover {
+      background: var(--danger-hover);
+    }
+
+    .cart-item-details {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    .cart-summary {
+      border-top: 1px solid rgba(192, 192, 192, 0.12);
+      padding-top: 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #dadada;
+    }
+
+    .summary-line.total {
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: var(--silver-light);
+    }
+
+    .cart-actions {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn-secondary {
+      background: #303030;
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: #404040;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: white;
+    }
+
+    .btn-success:hover {
+      background: var(--success-hover);
+    }
+
+    .footer-note {
+      padding: 0 22px 20px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    .no-products {
+      padding: 0 22px 22px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 1050px) {
+      .main {
+        grid-template-columns: 1fr;
+      }
+
+      .cart-area {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-box h2 {
+        font-size: 1.5rem;
+      }
+
+      .brand h1 {
+        font-size: 1.5rem;
+      }
+
+      .product-options {
+        grid-template-columns: 1fr;
+      }
+
+      .section-header {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>Boss Clouting</h1>
+        <p>Streetwear premium • preto, prata e atitude</p>
+      </div>
+      <div class="cart-badge">Carrinho: <span id="cart-count">0</span></div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-box">
+      <h2>Coleção Boss Clouting</h2>
+      <p>
+        Peças com estilo urbano, identidade forte e visual premium.
+        Escolha seu tamanho, adicione ao carrinho e finalize seu pedido de forma rápida.
+      </p>
+    </div>
+  </section>
+
+  <main class="main">
+    <section class="products-area">
+      <div class="section-header">
+        <h3>Produtos</h3>
+      </div>
+
+      <div class="controls">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Pesquisar produto..."
+        />
+        <select id="category-filter">
+          <option value="todos">Todas as categorias</option>
+          <option value="camisetas">Camisetas</option>
+          <option value="moletons">Moletons</option>
+          <option value="bones">Bonés</option>
+          <option value="jaquetas">Jaquetas</option>
+          <option value="shorts">Shorts</option>
+        </select>
+      </div>
+
+      <div class="products-grid" id="products-grid"></div>
+      <p class="no-products" id="no-products" style="display:none;">Nenhum produto encontrado.</p>
+    </section>
+
+    <aside class="cart-area">
+      <div class="section-header">
+        <h3>Seu Carrinho</h3>
+      </div>
+
+      <div class="cart-content">
+        <div id="cart-container"></div>
+
+        <div class="cart-summary">
+          <div class="summary-line">
+            <span>Subtotal</span>
+            <span id="subtotal">R$ 0,00</span>
+          </div>
+          <div class="summary-line">
+            <span>Itens</span>
+            <span id="items-total">0</span>
+          </div>
+          <div class="summary-line total">
+            <span>Total</span>
+            <span id="total">R$ 0,00</span>
+          </div>
+        </div>
+
+        <div class="cart-actions">
+          <button class="btn btn-secondary" id="clear-cart-btn">Esvaziar Carrinho</button>
+          <button class="btn btn-success" id="finish-order-btn">Finalizar no WhatsApp</button>
+        </div>
+      </div>
+
+      <p class="footer-note">
+        O pedido será enviado com os produtos, tamanhos, quantidades e total.
+      </p>
+    </aside>
+  </main>
+
+  <script>
+    const WHATSAPP_NUMBER = "5500000000000"; // TROQUE pelo número da loja. Ex.: 5561999999999
+
+    const sizes = ["P", "M", "G", "GG", "EG"];
+
+    const products = [
+      {
+        id: 1,
+        name: "Camiseta Oversized",
+        category: "camisetas",
+        price: 79.90,
+        description: "Camiseta com caimento solto, visual urbano e acabamento moderno.",
+        image: createProductImage("Camiseta", "Boss Clouting")
+      },
+      {
+        id: 2,
+        name: "Moletom Street",
+        category: "moletons",
+        price: 149.90,
+        description: "Moletom estiloso e confortável para compor um look premium streetwear.",
+        image: createProductImage("Moletom", "Boss Clouting")
+      },
+      {
+        id: 3,
+        name: "Boné Black",
+        category: "bones",
+        price: 59.90,
+        description: "Boné versátil com estética minimalista e presença marcante.",
+        image: createProductImage("Boné", "Boss Clouting")
+      },
+      {
+        id: 4,
+        name: "Jaqueta Urban",
+        category: "jaquetas",
+        price: 199.90,
+        description: "Jaqueta urbana com visual forte e proposta premium para destaque total.",
+        image: createProductImage("Jaqueta", "Boss Clouting")
+      },
+      {
+        id: 5,
+        name: "Short Tactel",
+        category: "shorts",
+        price: 89.90,
+        description: "Short tactel leve, moderno e ideal para um estilo casual e sofisticado.",
+        image: createProductImage("Short Tactel", "Boss Clouting")
+      }
+    ];
+
+    let cart = JSON.parse(localStorage.getItem("bossCloutingCart")) || [];
+
+    const productsGrid = document.getElementById("products-grid");
+    const cartContainer = document.getElementById("cart-container");
+    const cartCount = document.getElementById("cart-count");
+    const subtotalElement = document.getElementById("subtotal");
+    const totalElement = document.getElementById("total");
+    const itemsTotalElement = document.getElementById("items-total");
+    const searchInput = document.getElementById("search-input");
+    const categoryFilter = document.getElementById("category-filter");
+    const noProducts = document.getElementById("no-products");
+    const clearCartBtn = document.getElementById("clear-cart-btn");
+    const finishOrderBtn = document.getElementById("finish-order-btn");
+
+    function createProductImage(productName, brandName) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="800">
+          <defs>
+            <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0%" stop-color="#0d0d0d"/>
+              <stop offset="50%" stop-color="#1b1b1b"/>
+              <stop offset="100%" stop-color="#2d2d2d"/>
+            </linearGradient>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#bg)"/>
+          <circle cx="400" cy="220" r="130" fill="rgba(192,192,192,0.08)"/>
+          <text x="50%" y="45%" text-anchor="middle" fill="#e0e0e0" font-size="54" font-family="Arial" font-weight="bold">
+            ${productName}
+          </text>
+          <text x="50%" y="55%" text-anchor="middle" fill="#c0c0c0" font-size="32" font-family="Arial">
+            ${brandName}
+          </text>
+          <text x="50%" y="90%" text-anchor="middle" fill="#8f8f8f" font-size="22" font-family="Arial">
+            Streetwear Premium
+          </text>
+        </svg>
+      `;
+      return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+    }
+
+    function saveCart() {
+      localStorage.setItem("bossCloutingCart", JSON.stringify(cart));
+    }
+
+    function formatPrice(value) {
+      return value.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      });
+    }
+
+    function renderProducts() {
+      const search = searchInput.value.trim().toLowerCase();
+      const selectedCategory = categoryFilter.value;
+
+      const filteredProducts = products.filter(product => {
+        const matchesSearch =
+          product.name.toLowerCase().includes(search) ||
+          product.description.toLowerCase().includes(search);
+
+        const matchesCategory =
+          selectedCategory === "todos" || product.category === selectedCategory;
+
+        return matchesSearch && matchesCategory;
+      });
+
+      productsGrid.innerHTML = "";
+
+      if (filteredProducts.length === 0) {
+        noProducts.style.display = "block";
+        return;
+      }
+
+      noProducts.style.display = "none";
+
+      filteredProducts.forEach(product => {
+        const productCard = document.createElement("article");
+        productCard.className = "product";
+
+        productCard.innerHTML = `
+          <img class="product-image" src="${product.image}" alt="${product.name}">
+          <div class="product-content">
+            <div class="product-category">${getCategoryLabel(product.category)}</div>
+            <h4>${product.name}</h4>
+            <p class="product-description">${product.description}</p>
+            <div class="product-price">${formatPrice(product.price)}</div>
+
+            <div class="product-options">
+              <div>
+                <label for="size-${product.id}">Tamanho</label>
+                <select id="size-${product.id}">
+                  ${sizes.map(size => `<option value="${size}">${size}</option>`).join("")}
+                </select>
+              </div>
+
+              <div>
+                <label for="qty-${product.id}">Qtd.</label>
+                <input id="qty-${product.id}" type="number" min="1" max="20" value="1">
+              </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="addToCart(${product.id})">
+              Adicionar ao Carrinho
+            </button>
+          </div>
+        `;
+
+        productsGrid.appendChild(productCard);
+      });
+    }
+
+    function getCategoryLabel(category) {
+      const labels = {
+        camisetas: "Camisetas",
+        moletons: "Moletons",
+        bones: "Bonés",
+        jaquetas: "Jaquetas",
+        shorts: "Shorts"
+      };
+
+      return labels[category] || category;
+    }
+
+    function addToCart(productId) {
+      const product = products.find(item => item.id === productId);
+      const selectedSize = document.getElementById(`size-${productId}`).value;
+      const quantityInput = document.getElementById(`qty-${productId}`);
+      const quantity = Number(quantityInput.value);
+
+      if (!quantity || quantity < 1) {
+        alert("Escolha uma quantidade válida.");
+        return;
+      }
+
+      const existingItemIndex = cart.findIndex(item =>
+        item.id === productId && item.size === selectedSize
+      );
+
+      if (existingItemIndex !== -1) {
+        cart[existingItemIndex].quantity += quantity;
+      } else {
+        cart.push({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          size: selectedSize,
+          quantity: quantity
+        });
+      }
+
+      quantityInput.value = 1;
+
+      saveCart();
+      renderCart();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      saveCart();
+      renderCart();
+    }
+
+    function clearCart() {
+      cart = [];
+      saveCart();
+      renderCart();
+    }
+
+    function calculateTotals() {
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+      return {
+        totalItems,
+        totalPrice
+      };
+    }
+
+    function renderCart() {
+      cartContainer.innerHTML = "";
+
+      if (cart.length === 0) {
+        cartContainer.innerHTML = `
+          <div class="cart-empty">
+            Seu carrinho está vazio.<br>
+            Adicione produtos para continuar.
+          </div>
+        `;
+      } else {
+        const itemsWrapper = document.createElement("div");
+        itemsWrapper.className = "cart-items";
+
+        cart.forEach((item, index) => {
+          const subtotalItem = item.price * item.quantity;
+
+          const cartItem = document.createElement("div");
+          cartItem.className = "cart-item";
+
+          cartItem.innerHTML = `
+            <div class="cart-item-top">
+              <div>
+                <div class="cart-item-title">${item.name}</div>
+              </div>
+              <button class="cart-item-remove" onclick="removeFromCart(${index})">
+                Remover
+              </button>
+            </div>
+
+            <div class="cart-item-details">
+              Tamanho: ${item.size}<br>
+              Quantidade: ${item.quantity}<br>
+              Valor unitário: ${formatPrice(item.price)}<br>
+              Subtotal: ${formatPrice(subtotalItem)}
+            </div>
+          `;
+
+          itemsWrapper.appendChild(cartItem);
+        });
+
+        cartContainer.appendChild(itemsWrapper);
+      }
+
+      const { totalItems, totalPrice } = calculateTotals();
+
+      cartCount.textContent = totalItems;
+      itemsTotalElement.textContent = totalItems;
+      subtotalElement.textContent = formatPrice(totalPrice);
+      totalElement.textContent = formatPrice(totalPrice);
+    }
+
+    function finishOrder() {
+      if (cart.length === 0) {
+        alert("Seu carrinho está vazio.");
+        return;
+      }
+
+      const { totalItems, totalPrice } = calculateTotals();
+
+      let message = "Olá! Gostaria de fazer este pedido da Boss Clouting:%0A%0A";
+
+      cart.forEach(item => {
+        message += `• ${item.name}%0A`;
+        message += `Tamanho: ${item.size}%0A`;
+        message += `Quantidade: ${item.quantity}%0A`;
+        message += `Subtotal: ${formatPrice(item.price * item.quantity)}%0A%0A`;
+      });
+
+      message += `Total de itens: ${totalItems}%0A`;
+      message += `Total do pedido: ${formatPrice(totalPrice)}`;
+
+      if (WHATSAPP_NUMBER === "61998764427") {
+        alert("Troque o número do WhatsApp no código para o número real da loja.");
+        return;
+      }
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank");
+    }
+
+    searchInput.addEventListener("input", renderProducts);
+    categoryFilter.addEventListener("change", renderProducts);
+    clearCartBtn.addEventListener("click", clearCart);
+    finishOrderBtn.addEventListener("click", finishOrder);
+
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html> 
