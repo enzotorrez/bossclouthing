@@ -1,603 +1,1735 @@
->
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Boss Clouting</title>
+  <title>Boss Clouting | Streetwear Premium</title>
+  <meta
+    name="description"
+    content="Boss Clouting - Moda streetwear premium com visual sofisticado, moderno e elegante."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
   <style>
     :root {
-      --bg: #0b0b0b;
-      --bg-secondary: #141414;
-      --card: #1a1a1a;
-      --card-hover: #202020;
-      --silver: #c0c0c0;
-      --silver-light: #e0e0e0;
-      --text: #f5f5f5;
-      --muted: #aaaaaa;
-      --border: #333;
-      --accent: linear-gradient(90deg, #6f6f6f, #c0c0c0, #8f8f8f);
-      --danger: #a30000;
-      --danger-hover: #c50000;
-      --success: #1f9d55;
-      --success-hover: #24b763;
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-      --radius: 18px;
+      --bg: #050505;
+      --bg-soft: #0d0d0d;
+      --bg-elevated: #151515;
+      --bg-glass: rgba(255, 255, 255, 0.06);
+
+      --white: #ffffff;
+      --white-soft: #f7f7f7;
+      --silver-1: #8d8d8d;
+      --silver-2: #bdbdbd;
+      --silver-3: #dddddd;
+      --silver-4: #f5f5f5;
+
+      --text: #ffffff;
+      --muted: #cdcdcd;
+      --muted-2: #9e9e9e;
+
+      --success: #d9ffd9;
+      --warning: #ffe9bf;
+
+      --border: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(255, 255, 255, 0.24);
+
+      --gradient-metal: linear-gradient(
+        135deg,
+        #ffffff 0%,
+        #ececec 18%,
+        #c9c9c9 42%,
+        #f8f8f8 66%,
+        #9b9b9b 100%
+      );
+
+      --gradient-dark: linear-gradient(
+        135deg,
+        #050505 0%,
+        #0f0f0f 45%,
+        #1a1a1a 100%
+      );
+
+      --shadow-lg: 0 22px 55px rgba(0, 0, 0, 0.45);
+      --shadow-soft: 0 10px 24px rgba(255, 255, 255, 0.04);
+
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+
+      --container: 1240px;
+      --transition: 0.28s ease;
     }
 
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
+      font-family: "Montserrat", sans-serif;
       background:
-        radial-gradient(circle at top, rgba(192, 192, 192, 0.08), transparent 25%),
-        linear-gradient(180deg, #080808, #111111 40%, #0b0b0b 100%);
+        radial-gradient(circle at top left, rgba(255,255,255,0.10), transparent 18%),
+        radial-gradient(circle at top right, rgba(255,255,255,0.06), transparent 16%),
+        radial-gradient(circle at bottom, rgba(255,255,255,0.04), transparent 20%),
+        var(--gradient-dark);
       color: var(--text);
       min-height: 100vh;
+      overflow-x: hidden;
     }
 
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(10, 10, 10, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(192, 192, 192, 0.15);
+    img {
+      display: block;
+      max-width: 100%;
     }
 
-    .header-inner {
-      max-width: 1400px;
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
       margin: 0 auto;
-      padding: 18px 22px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
+      padding: 0 20px;
     }
 
-    .brand {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+    .glass-card {
+      background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.10),
+        rgba(255,255,255,0.04)
+      );
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg), var(--shadow-soft);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
     }
 
-    .brand h1 {
-      font-size: 2rem;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      color: var(--silver-light);
-      text-shadow: 0 0 14px rgba(192, 192, 192, 0.18);
-    }
-
-    .brand p {
-      color: var(--muted);
-      font-size: 0.95rem;
-      letter-spacing: 1px;
-    }
-
-    .cart-badge {
-      background: var(--accent);
-      color: black;
-      font-weight: bold;
-      border: none;
-      border-radius: 999px;
-      padding: 10px 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .hero {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 30px 22px 10px;
-    }
-
-    .hero-box {
-      background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(192,192,192,0.08));
-      border: 1px solid rgba(192, 192, 192, 0.12);
-      border-radius: 24px;
-      padding: 28px;
-      box-shadow: var(--shadow);
-    }
-
-    .hero-box h2 {
-      font-size: 2rem;
-      margin-bottom: 10px;
-      color: var(--silver-light);
-    }
-
-    .hero-box p {
-      color: #d2d2d2;
-      line-height: 1.6;
-      max-width: 800px;
-    }
-
-    .main {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 24px 22px 40px;
-      display: grid;
-      grid-template-columns: 2.1fr 1fr;
-      gap: 24px;
-      align-items: start;
-    }
-
-    .products-area,
-    .cart-area {
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(192, 192, 192, 0.08);
-      border-radius: 24px;
-      box-shadow: var(--shadow);
+    .section {
+      padding: 84px 0;
     }
 
     .section-header {
-      padding: 22px 22px 0;
       display: flex;
       justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
       align-items: center;
-      gap: 15px;
-      flex-wrap: wrap;
-    }
-
-    .section-header h3 {
-      font-size: 1.5rem;
-      color: var(--silver-light);
-    }
-
-    .controls {
-      padding: 20px 22px;
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .controls input,
-    .controls select,
-    .product select,
-    .product input[type="number"] {
-      background: #111;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
       border: 1px solid var(--border);
-      color: white;
-      padding: 12px 14px;
-      border-radius: 12px;
-      outline: none;
-      transition: 0.2s;
+      background: rgba(255,255,255,0.06);
+      color: var(--silver-3);
+      font-size: 0.86rem;
+      margin-bottom: 14px;
     }
 
-    .controls input:focus,
-    .controls select:focus,
-    .product select:focus,
-    .product input[type="number"]:focus {
-      border-color: var(--silver);
-      box-shadow: 0 0 0 3px rgba(192, 192, 192, 0.08);
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      color: var(--silver-4);
+      line-height: 1.05;
+      letter-spacing: 0.4px;
+      text-shadow: 0 0 16px rgba(255,255,255,0.07);
     }
 
-    .controls input {
-      flex: 1;
-      min-width: 220px;
-    }
-
-    .products-grid {
-      padding: 0 22px 22px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-    }
-
-    .product {
-      background: linear-gradient(180deg, #171717, #131313);
-      border: 1px solid rgba(192, 192, 192, 0.1);
-      border-radius: var(--radius);
-      overflow: hidden;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
-    }
-
-    .product:hover {
-      transform: translateY(-5px);
-      background: linear-gradient(180deg, #1b1b1b, #151515);
-      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
-    }
-
-    .product-image {
-      width: 100%;
-      height: 250px;
-      object-fit: cover;
-      display: block;
-      background: #0d0d0d;
-      border-bottom: 1px solid rgba(192, 192, 192, 0.08);
-    }
-
-    .product-content {
-      padding: 16px;
-    }
-
-    .product-category {
+    .section-subtitle {
+      max-width: 760px;
       color: var(--muted);
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 6px;
-    }
-
-    .product h4 {
-      font-size: 1.1rem;
-      margin-bottom: 8px;
-      color: var(--text);
-    }
-
-    .product-description {
-      color: #cfcfcf;
-      font-size: 0.92rem;
-      line-height: 1.5;
-      margin-bottom: 12px;
-      min-height: 44px;
-    }
-
-    .product-price {
-      font-size: 1.15rem;
-      font-weight: bold;
-      color: var(--silver-light);
-      margin-bottom: 14px;
-    }
-
-    .product-options {
-      display: grid;
-      grid-template-columns: 1fr 100px;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .product label {
-      display: block;
-      margin-bottom: 6px;
-      color: #d8d8d8;
-      font-size: 0.9rem;
+      line-height: 1.7;
+      margin-top: 10px;
+      font-size: 0.98rem;
     }
 
     .btn {
       border: none;
-      border-radius: 12px;
-      padding: 13px 16px;
-      font-weight: bold;
       cursor: pointer;
-      transition: 0.2s;
+      transition: var(--transition);
+      font-weight: 700;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.03);
     }
 
     .btn-primary {
-      width: 100%;
-      background: var(--accent);
-      color: black;
-    }
-
-    .btn-primary:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-    }
-
-    .cart-area {
-      position: sticky;
-      top: 95px;
-      padding-bottom: 18px;
-    }
-
-    .cart-content {
-      padding: 18px 22px 0;
-    }
-
-    .cart-empty {
-      color: var(--muted);
-      background: rgba(255,255,255,0.02);
-      border: 1px dashed rgba(192,192,192,0.15);
-      padding: 18px;
-      border-radius: 14px;
-      text-align: center;
-    }
-
-    .cart-items {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .cart-item {
-      background: #151515;
-      border: 1px solid rgba(192,192,192,0.08);
-      border-radius: 14px;
-      padding: 14px;
-    }
-
-    .cart-item-top {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      align-items: start;
-      margin-bottom: 8px;
-    }
-
-    .cart-item-title {
-      font-weight: bold;
-      color: var(--text);
-    }
-
-    .cart-item-remove {
-      background: var(--danger);
-      color: white;
-      border: none;
-      border-radius: 10px;
-      padding: 8px 12px;
-      cursor: pointer;
-      font-size: 0.85rem;
-    }
-
-    .cart-item-remove:hover {
-      background: var(--danger-hover);
-    }
-
-    .cart-item-details {
-      color: var(--muted);
-      font-size: 0.92rem;
-      line-height: 1.6;
-    }
-
-    .cart-summary {
-      border-top: 1px solid rgba(192, 192, 192, 0.12);
-      padding-top: 16px;
-      display: grid;
-      gap: 10px;
-    }
-
-    .summary-line {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: #dadada;
-    }
-
-    .summary-line.total {
-      font-size: 1.15rem;
-      font-weight: bold;
-      color: var(--silver-light);
-    }
-
-    .cart-actions {
-      display: grid;
-      gap: 10px;
-      margin-top: 18px;
+      background: var(--gradient-metal);
+      color: #111;
+      box-shadow: 0 10px 26px rgba(255,255,255,0.13);
+      padding: 14px 22px;
     }
 
     .btn-secondary {
-      background: #303030;
-      color: white;
+      background: rgba(255,255,255,0.07);
+      color: var(--white);
+      border: 1px solid var(--border);
+      padding: 14px 22px;
     }
 
-    .btn-secondary:hover {
-      background: #404040;
+    .btn-full {
+      width: 100%;
     }
 
-    .btn-success {
-      background: var(--success);
-      color: white;
+    .btn-danger {
+      background: rgba(255,255,255,0.08);
+      color: var(--white);
+      border: 1px solid var(--border);
+      padding: 12px 18px;
     }
 
-    .btn-success:hover {
-      background: var(--success-hover);
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(8, 8, 8, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
     }
 
-    .footer-note {
-      padding: 0 22px 20px;
+    .nav {
+      min-height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .logo-wrap {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(255,255,255,0.16), rgba(255,255,255,0.05));
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .logo-fallback {
+      display: none;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--silver-4);
+      letter-spacing: 1px;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+    }
+
+    .brand-info h1 {
+      font-size: 1.16rem;
+      color: var(--silver-4);
+      letter-spacing: 0.8px;
+      white-space: nowrap;
+    }
+
+    .brand-info p {
+      font-size: 0.86rem;
+      color: var(--silver-2);
+      margin-top: 3px;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      padding: 11px 16px;
+      border-radius: 999px;
+      color: var(--silver-4);
+      transition: var(--transition);
+      border: 1px solid transparent;
+    }
+
+    .nav-link:hover {
+      background: rgba(255,255,255,0.06);
+      border-color: var(--border);
+    }
+
+    .cart-trigger {
+      background: var(--gradient-metal);
+      color: #111;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(255,255,255,0.12);
+      transition: var(--transition);
+    }
+
+    .cart-trigger:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      padding: 52px 0 30px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .hero-main,
+    .hero-side {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-main {
+      padding: 40px;
+      min-height: 520px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-main::before {
+      content: "";
+      position: absolute;
+      inset: auto -100px -100px auto;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.16), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      width: fit-content;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.08);
+      color: var(--silver-3);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.3rem, 4.8vw, 5rem);
+      line-height: 0.98;
+      color: var(--silver-4);
+      max-width: 760px;
+      margin-bottom: 18px;
+      text-shadow: 0 0 22px rgba(255,255,255,0.08);
+    }
+
+    .hero-title span {
+      background: var(--gradient-metal);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-text {
+      max-width: 700px;
       color: var(--muted);
-      font-size: 0.85rem;
+      line-height: 1.8;
+      font-size: 1rem;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-side {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 520px;
+    }
+
+    .hero-side-image {
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      min-height: 270px;
+      background: #101010;
+    }
+
+    .hero-side-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-side-content {
+      margin-top: 18px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .mini-card {
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05);
+      padding: 16px;
+    }
+
+    .mini-card strong {
+      display: block;
+      color: var(--silver-4);
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .mini-card span {
+      color: var(--silver-2);
+      line-height: 1.6;
+      font-size: 0.92rem;
+    }
+
+    .stats-row {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .stat-box {
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05);
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.3rem;
+      color: var(--silver-4);
+      margin-bottom: 6px;
+    }
+
+    .stat-box span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .about-card,
+    .about-image {
+      padding: 28px;
+    }
+
+    .about-card h3 {
+      font-size: 1.55rem;
+      color: var(--silver-4);
+      margin-bottom: 16px;
+    }
+
+    .about-card p {
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 14px;
+    }
+
+    .about-highlights {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .about-highlight {
+      border-radius: 18px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05);
+    }
+
+    .about-highlight strong {
+      display: block;
+      color: var(--silver-4);
+      margin-bottom: 6px;
+      font-size: 0.96rem;
+    }
+
+    .about-highlight span {
+      color: var(--silver-2);
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    .about-image {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 100%;
+      min-height: 420px;
+      object-fit: cover;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+    }
+
+    .filter-bar {
+      display: grid;
+      grid-template-columns: 1.1fr 0.7fr 0.6fr 0.6fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .summary-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05);
+    }
+
+    .summary-bar span {
+      color: var(--silver-2);
+      font-size: 0.94rem;
+    }
+
+    .summary-bar strong {
+      color: var(--silver-4);
+    }
+
+    .field,
+    .select,
+    .search-input {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.07);
+      color: var(--white);
+      padding: 14px 15px;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .field:focus,
+    .select:focus,
+    .search-input:focus {
+      border-color: var(--border-strong);
+      box-shadow: 0 0 0 4px rgba(255,255,255,0.05);
+    }
+
+    .select option {
+      color: #111;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .product-card {
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--border-strong);
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.5), 0 0 24px rgba(255,255,255,0.06);
+    }
+
+    .product-image {
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: #101010;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .product-card:hover .product-image img {
+      transform: scale(1.05);
+    }
+
+    .badge-row {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      border: 1px solid rgba(255,255,255,0.18);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .badge-new {
+      background: rgba(255,255,255,0.88);
+      color: #111;
+    }
+
+    .badge-hot {
+      background: rgba(17,17,17,0.72);
+      color: var(--silver-4);
+    }
+
+    .product-content {
+      padding: 20px;
+    }
+
+    .product-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .product-category {
+      display: inline-flex;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06);
+      color: var(--silver-3);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .product-price {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--silver-4);
+    }
+
+    .product-title {
+      font-size: 1.15rem;
+      color: var(--silver-4);
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .product-description {
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 0.92rem;
+      min-height: 72px;
+    }
+
+    .product-extra {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      color: var(--silver-2);
+      font-size: 0.84rem;
+    }
+
+    .product-controls {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .empty-state {
+      padding: 22px;
+      border-radius: 20px;
+      border: 1px dashed var(--border);
+      background: rgba(255,255,255,0.03);
+      color: var(--silver-2);
+      text-align: center;
+      grid-column: 1 / -1;
+    }
+
+    .shipping-banner {
+      margin-top: 28px;
+      padding: 18px 20px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05);
+      color: var(--silver-3);
+      line-height: 1.7;
+    }
+
+    .shipping-banner strong {
+      color: var(--silver-4);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .testimonial-card {
+      padding: 24px;
+    }
+
+    .stars {
+      color: var(--silver-4);
+      font-size: 1rem;
+      margin-bottom: 14px;
+      letter-spacing: 2px;
+    }
+
+    .testimonial-text {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 18px;
+      font-size: 0.95rem;
+    }
+
+    .testimonial-author {
+      color: var(--silver-4);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .testimonial-role {
+      color: var(--muted-2);
+      font-size: 0.88rem;
+    }
+
+    .footer {
+      padding: 28px 0 34px;
+      border-top: 1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr 0.9fr;
+      gap: 24px;
+    }
+
+    .footer-col h4 {
+      color: var(--silver-4);
+      margin-bottom: 12px;
+      font-size: 1rem;
+    }
+
+    .footer-col p,
+    .footer-col a {
+      color: var(--silver-2);
+      line-height: 1.8;
+      font-size: 0.93rem;
+    }
+
+    .footer-bottom {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      color: var(--muted-2);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+    }
+
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition);
+      z-index: 1100;
+    }
+
+    .cart-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: -460px;
+      width: 100%;
+      max-width: 460px;
+      height: 100vh;
+      z-index: 1200;
+      background:
+        radial-gradient(circle at top, rgba(255,255,255,0.08), transparent 18%),
+        linear-gradient(180deg, #0a0a0a 0%, #101010 100%);
+      border-left: 1px solid var(--border);
+      box-shadow: -18px 0 42px rgba(0, 0, 0, 0.4);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-drawer.active {
+      right: 0;
+    }
+
+    .cart-header {
+      padding: 22px 20px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cart-header h3 {
+      color: var(--silver-4);
+      font-size: 1.25rem;
+    }
+
+    .close-cart {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06);
+      color: var(--white);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .close-cart:hover {
+      background: rgba(255,255,255,0.12);
+    }
+
+    .cart-body {
+      padding: 18px 16px;
+      overflow-y: auto;
+      flex: 1;
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+
+    .cart-empty {
+      padding: 20px;
+      border-radius: 18px;
+      border: 1px dashed var(--border);
+      background: rgba(255,255,255,0.03);
+      color: var(--silver-2);
+      text-align: center;
+    }
+
+    .cart-item {
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05);
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 82px 1fr;
+      gap: 12px;
+    }
+
+    .cart-item img {
+      width: 82px;
+      height: 82px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .cart-item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cart-item-title {
+      color: var(--silver-4);
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .cart-item-meta {
+      color: var(--silver-2);
+      font-size: 0.88rem;
       line-height: 1.5;
     }
 
-    .no-products {
-      padding: 0 22px 22px;
-      color: var(--muted);
+    .cart-item-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 4px;
     }
 
-    @media (max-width: 1050px) {
-      .main {
+    .cart-item-price {
+      color: var(--white);
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      background: rgba(255,255,255,0.10);
+      color: var(--white);
+      font-weight: 800;
+    }
+
+    .qty-value {
+      min-width: 18px;
+      text-align: center;
+      color: var(--silver-4);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .remove-btn {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--silver-3);
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .remove-btn:hover {
+      background: rgba(255,255,255,0.08);
+    }
+
+    .cart-footer {
+      padding: 18px 16px 22px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 12px;
+    }
+
+    .cart-summary {
+      display: grid;
+      gap: 10px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06);
+      padding: 14px 16px;
+    }
+
+    .cart-summary-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: var(--silver-2);
+      font-size: 0.94rem;
+    }
+
+    .cart-summary-line strong {
+      color: var(--silver-4);
+      font-size: 1rem;
+    }
+
+    .cart-summary-line.total {
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 900;
+      background: var(--gradient-metal);
+      color: #111;
+      border-radius: 999px;
+      padding: 14px 18px;
+      font-weight: 800;
+      box-shadow: 0 12px 24px rgba(255,255,255,0.14);
+      transition: var(--transition);
+    }
+
+    .whatsapp-float:hover {
+      transform: translateY(-3px);
+    }
+
+    @media (max-width: 1080px) {
+      .hero-grid,
+      .about-grid,
+      .products-grid,
+      .testimonials-grid,
+      .footer-grid {
         grid-template-columns: 1fr;
       }
 
-      .cart-area {
-        position: static;
+      .filter-bar {
+        grid-template-columns: 1fr 1fr;
       }
     }
 
-    @media (max-width: 640px) {
-      .hero-box h2 {
-        font-size: 1.5rem;
+    @media (max-width: 780px) {
+      .nav {
+        padding: 14px 0;
+        flex-direction: column;
+        align-items: flex-start;
       }
 
-      .brand h1 {
-        font-size: 1.5rem;
+      .nav-menu {
+        width: 100%;
+        justify-content: space-between;
       }
 
-      .product-options {
+      .hero-main,
+      .hero-side,
+      .about-card,
+      .about-image,
+      .testimonial-card {
+        padding: 22px;
+      }
+
+      .about-highlights,
+      .stats-row {
         grid-template-columns: 1fr;
       }
 
-      .section-header {
+      .about-image img {
+        min-height: 300px;
+      }
+
+      .filter-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .hero-title {
+        font-size: 2.2rem;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        width: 100%;
+      }
+
+      .cart-drawer {
+        max-width: 100%;
+      }
+
+      .summary-bar {
         align-items: flex-start;
       }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <div class="brand">
-        <h1>Boss Clouting</h1>
-        <p>Streetwear premium • preto, prata e atitude</p>
-      </div>
-      <div class="cart-badge">Carrinho: <span id="cart-count">0</span></div>
+  <header class="header">
+    <div class="container nav">
+      <a href="#inicio" class="brand">
+        <div class="logo-wrap">
+          <img
+            src="logo.png"
+            alt="Logo Boss Clouting"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="logo-fallback">BC</div>
+        </div>
+
+        <div class="brand-info">
+          <h1>Boss Clouting</h1>
+          <p>Streetwear premium</p>
+        </div>
+      </a>
+
+      <nav class="nav-menu">
+        <a class="nav-link" href="#inicio">Início</a>
+        <a class="nav-link" href="#sobre">Sobre</a>
+        <a class="nav-link" href="#produtos">Produtos</a>
+        <a class="nav-link" href="#clientes">Clientes</a>
+        <button class="cart-trigger" onclick="openCart()">
+          Carrinho (<span id="cart-count">0</span>)
+        </button>
+      </nav>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="hero-box">
-      <h2>Coleção Boss Clouting</h2>
-      <p>
-        Peças com estilo urbano, identidade forte e visual premium.
-        Escolha seu tamanho, adicione ao carrinho e finalize seu pedido de forma rápida.
-      </p>
-    </div>
-  </section>
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-main glass-card">
+          <div class="hero-badge">Moda urbana • presença premium • identidade forte</div>
+          <h2 class="hero-title">
+            O streetwear da <span>Boss Clouting</span> em um visual mais sofisticado.
+          </h2>
+          <p class="hero-text">
+            Uma experiência visual premium para valorizar sua marca, transmitir mais elegância
+            e melhorar a apresentação da loja. Preto, branco e prata em uma combinação moderna,
+            forte e refinada.
+          </p>
 
-  <main class="main">
-    <section class="products-area">
-      <div class="section-header">
-        <h3>Produtos</h3>
+          <div class="hero-actions">
+            <a href="#produtos" class="btn btn-primary">Explorar coleção</a>
+            <button class="btn btn-secondary" onclick="openCart()">Abrir carrinho</button>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-box">
+              <strong>26+</strong>
+              <span>Produtos disponíveis</span>
+            </div>
+            <div class="stat-box">
+              <strong>5★</strong>
+              <span>Visual premium</span>
+            </div>
+            <div class="stat-box">
+              <strong>Fast</strong>
+              <span>Pedido via WhatsApp</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-side glass-card">
+          <div class="hero-side-image">
+            <img
+              src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1200&q=80"
+              alt="Moda premium"
+            />
+          </div>
+
+          <div class="hero-side-content">
+            <div class="mini-card">
+              <strong>Design premium</strong>
+              <span>Detalhes metálicos, contraste sofisticado e visual mais valorizado.</span>
+            </div>
+
+            <div class="mini-card">
+              <strong>Compra simples</strong>
+              <span>Selecione o produto, o tamanho e finalize rapidamente pelo WhatsApp.</span>
+            </div>
+
+            <div class="mini-card">
+              <strong>Marca mais forte</strong>
+              <span>Estrutura pronta para gerar percepção de mais qualidade e profissionalismo.</span>
+            </div>
+          </div>
+        </div>
       </div>
-
-      <div class="controls">
-        <input
-          type="text"
-          id="search-input"
-          placeholder="Pesquisar produto..."
-        />
-        <select id="category-filter">
-          <option value="todos">Todas as categorias</option>
-          <option value="camisetas">Camisetas</option>
-          <option value="moletons">Moletons</option>
-          <option value="bones">Bonés</option>
-          <option value="jaquetas">Jaquetas</option>
-          <option value="shorts">Shorts</option>
-        </select>
-      </div>
-
-      <div class="products-grid" id="products-grid"></div>
-      <p class="no-products" id="no-products" style="display:none;">Nenhum produto encontrado.</p>
     </section>
 
-    <aside class="cart-area">
-      <div class="section-header">
-        <h3>Seu Carrinho</h3>
-      </div>
-
-      <div class="cart-content">
-        <div id="cart-container"></div>
-
-        <div class="cart-summary">
-          <div class="summary-line">
-            <span>Subtotal</span>
-            <span id="subtotal">R$ 0,00</span>
-          </div>
-          <div class="summary-line">
-            <span>Itens</span>
-            <span id="items-total">0</span>
-          </div>
-          <div class="summary-line total">
-            <span>Total</span>
-            <span id="total">R$ 0,00</span>
+    <section class="section" id="sobre">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Sobre a marca</div>
+            <h2 class="section-title">Uma identidade premium para a Boss Clouting</h2>
+            <p class="section-subtitle">
+              Mais do que vender roupa, a proposta é transmitir estilo, atitude e presença.
+              O site foi estruturado para parecer mais premium, mais confiável e mais profissional.
+            </p>
           </div>
         </div>
 
-        <div class="cart-actions">
-          <button class="btn btn-secondary" id="clear-cart-btn">Esvaziar Carrinho</button>
-          <button class="btn btn-success" id="finish-order-btn">Finalizar no WhatsApp</button>
+        <div class="about-grid">
+          <div class="about-card glass-card">
+            <h3>Estética moderna, elegante e marcante</h3>
+            <p>
+              A Boss Clouting combina o peso visual do preto com a sofisticação do prata
+              e a limpeza do branco, criando uma vitrine digital muito mais forte.
+            </p>
+            <p>
+              Esse tipo de apresentação valoriza os produtos, melhora a percepção da marca
+              e deixa o site com aparência mais profissional para clientes e futuros trabalhos.
+            </p>
+
+            <div class="about-highlights">
+              <div class="about-highlight">
+                <strong>Visual refinado</strong>
+                <span>Cards premium, transparência suave e detalhes metálicos.</span>
+              </div>
+              <div class="about-highlight">
+                <strong>Navegação melhor</strong>
+                <span>Site mais organizado e fácil de usar no celular e no computador.</span>
+              </div>
+              <div class="about-highlight">
+                <strong>Mais conversão</strong>
+                <span>Compra mais simples com finalização rápida no WhatsApp.</span>
+              </div>
+              <div class="about-highlight">
+                <strong>Mais profissional</strong>
+                <span>Estrutura pronta para apresentar a loja com mais valor.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-image glass-card">
+            <img
+              src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=80"
+              alt="Fashion premium"
+            />
+          </div>
         </div>
       </div>
+    </section>
 
-      <p class="footer-note">
-        O pedido será enviado com os produtos, tamanhos, quantidades e total.
-      </p>
-    </aside>
+    <section class="section" id="produtos">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Coleção</div>
+            <h2 class="section-title">Selecione suas peças favoritas</h2>
+            <p class="section-subtitle">
+              Pesquise, filtre, ordene por preço e adicione ao carrinho com o tamanho desejado.
+            </p>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            placeholder="Pesquisar produto..."
+          />
+
+          <select id="category-filter" class="select">
+            <option value="all">Todas as categorias</option>
+            <option value="Camisetas">Camisetas</option>
+            <option value="Moletons">Moletons</option>
+            <option value="Shorts">Shorts</option>
+            <option value="Calças">Calças</option>
+            <option value="Acessórios">Acessórios</option>
+          </select>
+
+          <select id="price-filter" class="select">
+            <option value="all">Faixa de preço</option>
+            <option value="0-79">Até R$ 79</option>
+            <option value="80-119">R$ 80 a R$ 119</option>
+            <option value="120-179">R$ 120 a R$ 179</option>
+            <option value="180-9999">Acima de R$ 180</option>
+          </select>
+
+          <select id="sort-filter" class="select">
+            <option value="default">Ordenar</option>
+            <option value="low">Menor preço</option>
+            <option value="high">Maior preço</option>
+            <option value="name">Nome A-Z</option>
+          </select>
+        </div>
+
+        <div class="summary-bar">
+          <span><strong id="products-count">0</strong> produtos encontrados</span>
+          <span>Frete grátis em pedidos acima de <strong>R$ 299,90</strong></span>
+        </div>
+
+        <div id="products-grid" class="products-grid"></div>
+
+        <div class="shipping-banner">
+          <strong>Benefício especial:</strong> compras acima de <strong>R$ 299,90</strong>
+          recebem condição especial de frete grátis no atendimento da loja via WhatsApp.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="clientes">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Avaliações</div>
+            <h2 class="section-title">O que nossos clientes dizem</h2>
+            <p class="section-subtitle">
+              Um visual premium também ajuda a reforçar confiança e percepção de qualidade.
+            </p>
+          </div>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card glass-card">
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-text">
+              “O site ficou com cara de marca forte de verdade. Passa muito mais valor
+              e os produtos ficaram mais destacados.”
+            </p>
+            <div class="testimonial-author">Lucas M.</div>
+            <div class="testimonial-role">Cliente</div>
+          </article>
+
+          <article class="testimonial-card glass-card">
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-text">
+              “Gostei muito da estética preta com prata. Ficou elegante e moderno ao mesmo tempo.”
+            </p>
+            <div class="testimonial-author">Rafael S.</div>
+            <div class="testimonial-role">Cliente</div>
+          </article>
+
+          <article class="testimonial-card glass-card">
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-text">
+              “A compra ficou simples e o site parece bem mais profissional. Dá mais confiança.”
+            </p>
+            <div class="testimonial-author">André P.</div>
+            <div class="testimonial-role">Cliente</div>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <script>
-    const WHATSAPP_NUMBER = "5500000000000"; // TROQUE pelo número da loja. Ex.: 5561999999999
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Boss Clouting</h4>
+          <p>
+            Moda streetwear premium com identidade forte, estética marcante
+            e experiência visual sofisticada.
+          </p>
+        </div>
 
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <p><a href="#inicio">Início</a></p>
+          <p><a href="#sobre">Sobre</a></p>
+          <p><a href="#produtos">Produtos</a></p>
+          <p><a href="#clientes">Avaliações</a></p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contato</h4>
+          <p>WhatsApp: (61) 96625-4546</p>
+          <p>Atendimento rápido e direto pela loja.</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Boss Clouting. Todos os direitos reservados.</span>
+        <span>Desenvolvido com visual premium prata + branco + preto.</span>
+      </div>
+    </div>
+  </footer>
+
+  <a
+    class="whatsapp-float"
+    href="https://wa.me/556196625456"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    WhatsApp
+  </a>
+
+  <div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Carrinho">
+    <div class="cart-header">
+      <h3>Seu carrinho</h3>
+      <button class="close-cart" onclick="closeCart()">✕</button>
+    </div>
+
+    <div class="cart-body" id="cart-items"></div>
+
+    <div class="cart-footer">
+      <div class="cart-summary">
+        <div class="cart-summary-line">
+          <span>Subtotal</span>
+          <strong id="cart-subtotal">R$ 0,00</strong>
+        </div>
+        <div class="cart-summary-line">
+          <span>Condição de frete</span>
+          <strong id="cart-shipping">A calcular</strong>
+        </div>
+        <div class="cart-summary-line total">
+          <span>Total</span>
+          <strong id="cart-total">R$ 0,00</strong>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-full" onclick="finishOrder()">
+        Finalizar no WhatsApp
+      </button>
+
+      <button class="btn btn-secondary btn-full" onclick="clearCart()">
+        Esvaziar carrinho
+      </button>
+    </div>
+  </aside>
+
+  <script>
+    const whatsappNumber = "556196625456";
     const sizes = ["P", "M", "G", "GG", "EG"];
+    const freeShippingMinimum = 299.90;
 
     const products = [
       {
         id: 1,
-        name: "Camiseta Oversized",
-        category: "camisetas",
-        price: 79.90,
-        description: "Camiseta com caimento solto, visual urbano e acabamento moderno.",
-        image: createProductImage("Camiseta", "Boss Clouting")
+        name: "Camiseta Oversized Silver",
+        price: 89.90,
+        category: "Camisetas",
+        description: "Camiseta oversized com estilo urbano, caimento moderno e acabamento premium.",
+        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&q=80",
+        badge: "Novo",
+        material: "Algodão premium"
       },
       {
         id: 2,
-        name: "Moletom Street",
-        category: "moletons",
-        price: 149.90,
-        description: "Moletom estiloso e confortável para compor um look premium streetwear.",
-        image: createProductImage("Moletom", "Boss Clouting")
+        name: "Moletom Boss Premium",
+        price: 169.90,
+        category: "Moletons",
+        description: "Moletom sofisticado com presença forte, ideal para looks streetwear premium.",
+        image: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=1200&q=80",
+        badge: "Destaque",
+        material: "Moletom encorpado"
       },
       {
         id: 3,
-        name: "Boné Black",
-        category: "bones",
-        price: 59.90,
-        description: "Boné versátil com estética minimalista e presença marcante.",
-        image: createProductImage("Boné", "Boss Clouting")
+        name: "Short Tactel Urban",
+        price: 79.90,
+        category: "Shorts",
+        description: "Short tactel leve, estiloso e versátil para o dia a dia com visual premium.",
+        image: "https://images.unsplash.com/photo-1506629905607-d9d2d4d50c8d?auto=format&fit=crop&w=1200&q=80",
+        badge: "",
+        material: "Tactel"
       },
       {
         id: 4,
-        name: "Jaqueta Urban",
-        category: "jaquetas",
-        price: 199.90,
-        description: "Jaqueta urbana com visual forte e proposta premium para destaque total.",
-        image: createProductImage("Jaqueta", "Boss Clouting")
+        name: "Camiseta Signature White",
+        price: 94.90,
+        category: "Camisetas",
+        description: "Peça minimalista premium com estética clean e detalhes marcantes.",
+        image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=80",
+        badge: "Novo",
+        material: "Algodão fio penteado"
       },
       {
         id: 5,
-        name: "Short Tactel",
-        category: "shorts",
+        name: "Moletom Black Luxe",
+        price: 179.90,
+        category: "Moletons",
+        description: "Visual elegante, tecido confortável e presença forte para compor outfits premium.",
+        image: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=80",
+        badge: "Destaque",
+        material: "Moletom premium"
+      },
+      {
+        id: 6,
+        name: "Boné Boss Clouting",
+        price: 59.90,
+        category: "Acessórios",
+        description: "Boné versátil para complementar o estilo com identidade urbana sofisticada.",
+        image: "https://images.unsplash.com/photo-1521369909029-2afed882baee?auto=format&fit=crop&w=1200&q=80",
+        badge: "",
+        material: "Sarja"
+      },
+
+      {
+        id: 7,
+        name: "Camiseta Midnight Drop",
+        price: 92.90,
+        category: "Camisetas",
+        description: "Camiseta preta com estética clean e presença marcante para uso diário.",
+        image: "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1200&q=80",
+        badge: "",
+        material: "Algodão premium"
+      },
+      {
+        id: 8,
+        name: "Camiseta Silver Lines",
+        price: 99.90,
+        category: "Camisetas",
+        description: "Modelagem premium com toque macio e design moderno inspirado no streetwear.",
+        image: "https://images.unsplash.com/photo-1527719327859-c6ce80353573?auto=format&fit=crop&w=1200&q=80",
+        badge: "Novo",
+        material: "Algodão"
+      },
+      {
+        id: 9,
+        name: "Camiseta Boss Essential",
+        price: 84.90,
+        category: "Camisetas",
+        description: "Peça essencial para compor looks versáteis com visual refinado.",
+        image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80",
+        badge: "",
+        material: "Malha premium"
+      },
+      {
+        id: 10,
+        name: "Camiseta Urban Chrome",
+        price: 109.90,
+        category: "Camisetas",
+        description: "Visual forte com acabamento premium e presença sofisticada.",
+        image: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=1200&q=80",
+        badge: "Destaque",
+        material: "Algodão pesado"
+      },
+      {
+        id: 11,
+        name: "Camiseta Street Icon",
+        price: 97.90,
+        category: "Camisetas",
+        description: "Modelagem moderna para quem busca conforto, estilo e identidade.",
+        image: "https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=1200&q=80",
+        badge: "",
+        material: "Algodão"
+      },
+      {
+        id: 12,
+        name: "Moletom Silver Shade",
+        price: 174.90,
+        category: "Moletons",
+        description: "Moletom robusto com visual contemporâneo e toque premium.",
+        image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=80",
+        badge: "",
+        material: "Moletom felpado"
+      },
+      {
+        id: 13,
+        name: "Moletom Street Royal",
+        price: 189.90,
+        category: "Moletons",
+        description: "Peça de impacto para elevar qualquer composição urbana.",
+        image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80",
+        badge: "Destaque",
+        material: "Moletom encorpado"
+      },
+      {
+        id: 14,
+        name: "Moletom Future Black",
+        price: 184.90,
+        category: "Moletons",
+        description: "Visual pesado e sofisticado com conforto ideal para dias frios.",
+        image: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=1200&q=80",
+        badge: "",
+        material: "Moletom premium"
+      },
+      {
+        id: 15,
+        name: "Moletom Urban Metal",
+        price: 199.90,
+        category: "Moletons",
+        description: "Acabamento premium e visual imponente para destacar a marca.",
+        image: "https://images.unsplash.com/photo-1504593811423-6dd665756598?auto=format&fit=crop&w=1200&q=80",
+        badge: "Novo",
+        material: "Moletom grosso"
+      },
+      {
+        id: 16,
+        name: "Short Tactel Prime",
+        price: 82.90,
+        category: "Shorts",
+        description: "Short leve e versátil para uso diário com toque esportivo premium.",
+        image: "https://images.unsplash.com/photo-1514996937319-344454492b37?auto=format&fit=crop&w=1200&q=80",
+        badge: "",
+        material: "Tactel"
+      },
+      {
+        id: 17,
+        name: "Short Night Flow",
+        price: 86.90,
+        category: "Shorts",
+        description: "Modelo confortável, resistente e fácil de combinar com camisetas oversized.",
+        image: "https://images.unsplash.com/photo-1507679622673-c3872bf9b5d1?auto=format&fit=crop&w=1200&q=80",
+        badge: "",
+        material: "Poliéster premium"
+      },
+      {
+        id: 18,
+        name: "Short Silver Motion",
         price: 89.90,
-        description: "Short tactel leve, moderno e ideal para um estilo casual e sofisticado.",
-        image: createProductImage("Short Tactel", "Boss Clouting")
+        category: "Shorts",
+        description: "Design minimalista com visual urbano e acabamento moderno.",
+        image: "https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?auto=format&fit=crop&w=1200&q=80",
+        badge: "Novo",
+        material: "Tactel premium"
+      },
+      {
+        id: 19,
+        name: "Short Boss Club",
+        price: 78.90,
+        category: "Shorts",
+        description: "Peça casual com presença marcante e caimento confortável.",
+        image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=1200&q=80",
+        badge: "",
+        material: "Tactel"
+      },
+      {
+        id: 20,
+        name: "Calça Cargo Shadow",
+        price: 149.90,
+        category: "Calças",
+        description: "Calça cargo com pegada street, bolsos utilitários e visual premium.",
+        image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=1200&q=80",
+        badge: "Destaque",
+        material: "Sarja premium"
+      },
+      {
+        id: 21,
+        name: "Calça Cargo Urban Grey",
+        price: 154.90,
+        category: "Calças",
+        description: "Modelagem moderna com estilo urbano e acabamento sofisticado.",
+        image: "https://images.unsplash.com/photo-1506629905607-d9d2d4d50c8d?auto=format&fit=crop&w=1200&q=80",
+        badge: "",
+        material: "Sarja"
+      },
+      {
+        id: 22,
+        name: "Calça Premium Black Fit",
+        price: 139.90,
+        category: "Calças",
+        description: "Visual limpo, caimento ajustado e estilo versátil para várias ocasiões.",
+        image: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=1200&q=80",
+        badge: "",
+        material: "Tecido premium"
+      },
+      {
+        id: 23,
+        name: "Touca Boss Minimal",
+        price: 49.90,
+        category: "Acessórios",
+        description: "Touca básica premium para completar o visual em dias frios.",
+        image: "https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1200&q=80",
+        badge: "",
+        material: "Tricô"
+      },
+      {
+        id: 24,
+        name: "Shoulder Bag Street",
+        price: 79.90,
+        category: "Acessórios",
+        description: "Bolsa compacta com visual urbano e acabamento moderno.",
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1200&q=80",
+        badge: "Novo",
+        material: "Nylon premium"
+      },
+      {
+        id: 25,
+        name: "Corrente Silver Boss",
+        price: 69.90,
+        category: "Acessórios",
+        description: "Acessório de impacto para elevar o estilo com presença marcante.",
+        image: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1200&q=80",
+        badge: "",
+        material: "Liga metálica"
+      },
+      {
+        id: 26,
+        name: "Boné Urban Metal",
+        price: 64.90,
+        category: "Acessórios",
+        description: "Boné premium com visual contemporâneo e identidade forte.",
+        image: "https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?auto=format&fit=crop&w=1200&q=80",
+        badge: "Destaque",
+        material: "Sarja premium"
       }
     ];
 
     let cart = JSON.parse(localStorage.getItem("bossCloutingCart")) || [];
 
     const productsGrid = document.getElementById("products-grid");
-    const cartContainer = document.getElementById("cart-container");
+    const productsCount = document.getElementById("products-count");
+
+    const cartItems = document.getElementById("cart-items");
+    const cartSubtotal = document.getElementById("cart-subtotal");
+    const cartShipping = document.getElementById("cart-shipping");
+    const cartTotal = document.getElementById("cart-total");
     const cartCount = document.getElementById("cart-count");
-    const subtotalElement = document.getElementById("subtotal");
-    const totalElement = document.getElementById("total");
-    const itemsTotalElement = document.getElementById("items-total");
+    const cartDrawer = document.getElementById("cart-drawer");
+    const cartOverlay = document.getElementById("cart-overlay");
+
     const searchInput = document.getElementById("search-input");
     const categoryFilter = document.getElementById("category-filter");
-    const noProducts = document.getElementById("no-products");
-    const clearCartBtn = document.getElementById("clear-cart-btn");
-    const finishOrderBtn = document.getElementById("finish-order-btn");
-
-    function createProductImage(productName, brandName) {
-      const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="800">
-          <defs>
-            <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
-              <stop offset="0%" stop-color="#0d0d0d"/>
-              <stop offset="50%" stop-color="#1b1b1b"/>
-              <stop offset="100%" stop-color="#2d2d2d"/>
-            </linearGradient>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#bg)"/>
-          <circle cx="400" cy="220" r="130" fill="rgba(192,192,192,0.08)"/>
-          <text x="50%" y="45%" text-anchor="middle" fill="#e0e0e0" font-size="54" font-family="Arial" font-weight="bold">
-            ${productName}
-          </text>
-          <text x="50%" y="55%" text-anchor="middle" fill="#c0c0c0" font-size="32" font-family="Arial">
-            ${brandName}
-          </text>
-          <text x="50%" y="90%" text-anchor="middle" fill="#8f8f8f" font-size="22" font-family="Arial">
-            Streetwear Premium
-          </text>
-        </svg>
-      `;
-      return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
-    }
+    const priceFilter = document.getElementById("price-filter");
+    const sortFilter = document.getElementById("sort-filter");
 
     function saveCart() {
       localStorage.setItem("bossCloutingCart", JSON.stringify(cart));
@@ -610,183 +1742,242 @@
       });
     }
 
+    function getShippingLabel(subtotal) {
+      return subtotal >= freeShippingMinimum ? "Grátis" : "A calcular";
+    }
+
+    function getSelectedProducts() {
+      let filteredProducts = [...products];
+
+      const searchValue = searchInput.value.trim().toLowerCase();
+      const categoryValue = categoryFilter.value;
+      const priceValue = priceFilter.value;
+      const sortValue = sortFilter.value;
+
+      if (searchValue) {
+        filteredProducts = filteredProducts.filter((product) =>
+          product.name.toLowerCase().includes(searchValue) ||
+          product.description.toLowerCase().includes(searchValue) ||
+          product.category.toLowerCase().includes(searchValue) ||
+          product.material.toLowerCase().includes(searchValue)
+        );
+      }
+
+      if (categoryValue !== "all") {
+        filteredProducts = filteredProducts.filter(
+          (product) => product.category === categoryValue
+        );
+      }
+
+      if (priceValue !== "all") {
+        const [min, max] = priceValue.split("-").map(Number);
+        filteredProducts = filteredProducts.filter(
+          (product) => product.price >= min && product.price <= max
+        );
+      }
+
+      if (sortValue === "low") {
+        filteredProducts.sort((a, b) => a.price - b.price);
+      } else if (sortValue === "high") {
+        filteredProducts.sort((a, b) => b.price - a.price);
+      } else if (sortValue === "name") {
+        filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
+      }
+
+      return filteredProducts;
+    }
+
     function renderProducts() {
-      const search = searchInput.value.trim().toLowerCase();
-      const selectedCategory = categoryFilter.value;
-
-      const filteredProducts = products.filter(product => {
-        const matchesSearch =
-          product.name.toLowerCase().includes(search) ||
-          product.description.toLowerCase().includes(search);
-
-        const matchesCategory =
-          selectedCategory === "todos" || product.category === selectedCategory;
-
-        return matchesSearch && matchesCategory;
-      });
-
+      const filteredProducts = getSelectedProducts();
       productsGrid.innerHTML = "";
+      productsCount.textContent = filteredProducts.length;
 
       if (filteredProducts.length === 0) {
-        noProducts.style.display = "block";
+        productsGrid.innerHTML = `
+          <div class="empty-state">
+            Nenhum produto encontrado com os filtros selecionados.
+          </div>
+        `;
         return;
       }
 
-      noProducts.style.display = "none";
+      filteredProducts.forEach((product) => {
+        const sizeOptions = sizes
+          .map((size) => `<option value="${size}">${size}</option>`)
+          .join("");
 
-      filteredProducts.forEach(product => {
-        const productCard = document.createElement("article");
-        productCard.className = "product";
+        let badgeHtml = "";
+        if (product.badge === "Novo") {
+          badgeHtml += `<span class="badge badge-new">NOVO</span>`;
+        }
+        if (product.badge === "Destaque") {
+          badgeHtml += `<span class="badge badge-hot">DESTAQUE</span>`;
+        }
 
-        productCard.innerHTML = `
-          <img class="product-image" src="${product.image}" alt="${product.name}">
+        const card = document.createElement("article");
+        card.className = "product-card glass-card";
+
+        card.innerHTML = `
+          <div class="product-image">
+            <div class="badge-row">${badgeHtml}</div>
+            <img src="${product.image}" alt="${product.name}" />
+          </div>
+
           <div class="product-content">
-            <div class="product-category">${getCategoryLabel(product.category)}</div>
-            <h4>${product.name}</h4>
-            <p class="product-description">${product.description}</p>
-            <div class="product-price">${formatPrice(product.price)}</div>
-
-            <div class="product-options">
-              <div>
-                <label for="size-${product.id}">Tamanho</label>
-                <select id="size-${product.id}">
-                  ${sizes.map(size => `<option value="${size}">${size}</option>`).join("")}
-                </select>
-              </div>
-
-              <div>
-                <label for="qty-${product.id}">Qtd.</label>
-                <input id="qty-${product.id}" type="number" min="1" max="20" value="1">
-              </div>
+            <div class="product-top-row">
+              <span class="product-category">${product.category}</span>
+              <span class="product-price">${formatPrice(product.price)}</span>
             </div>
 
-            <button class="btn btn-primary" onclick="addToCart(${product.id})">
-              Adicionar ao Carrinho
-            </button>
+            <h3 class="product-title">${product.name}</h3>
+            <p class="product-description">${product.description}</p>
+
+            <div class="product-extra">
+              <span>${product.material}</span>
+              <span>Disponível</span>
+            </div>
+
+            <div class="product-controls">
+              <select class="select" id="size-${product.id}">
+                <option value="">Selecione o tamanho</option>
+                ${sizeOptions}
+              </select>
+
+              <button class="btn btn-primary btn-full" onclick="addToCart(${product.id})">
+                Adicionar ao carrinho
+              </button>
+            </div>
           </div>
         `;
 
-        productsGrid.appendChild(productCard);
+        productsGrid.appendChild(card);
       });
     }
 
-    function getCategoryLabel(category) {
-      const labels = {
-        camisetas: "Camisetas",
-        moletons: "Moletons",
-        bones: "Bonés",
-        jaquetas: "Jaquetas",
-        shorts: "Shorts"
-      };
-
-      return labels[category] || category;
-    }
-
     function addToCart(productId) {
-      const product = products.find(item => item.id === productId);
-      const selectedSize = document.getElementById(`size-${productId}`).value;
-      const quantityInput = document.getElementById(`qty-${productId}`);
-      const quantity = Number(quantityInput.value);
+      const product = products.find((item) => item.id === productId);
+      const sizeSelect = document.getElementById(`size-${productId}`);
+      const selectedSize = sizeSelect.value;
 
-      if (!quantity || quantity < 1) {
-        alert("Escolha uma quantidade válida.");
+      if (!selectedSize) {
+        alert("Selecione um tamanho antes de adicionar ao carrinho.");
         return;
       }
 
-      const existingItemIndex = cart.findIndex(item =>
-        item.id === productId && item.size === selectedSize
+      const existingItem = cart.find(
+        (item) => item.id === product.id && item.size === selectedSize
       );
 
-      if (existingItemIndex !== -1) {
-        cart[existingItemIndex].quantity += quantity;
+      if (existingItem) {
+        existingItem.quantity += 1;
       } else {
         cart.push({
+          cartId: Date.now() + Math.floor(Math.random() * 1000),
           id: product.id,
           name: product.name,
           price: product.price,
           size: selectedSize,
-          quantity: quantity
+          image: product.image,
+          quantity: 1
         });
       }
 
-      quantityInput.value = 1;
-
+      sizeSelect.value = "";
       saveCart();
-      renderCart();
+      updateCart();
+      openCart();
     }
 
-    function removeFromCart(index) {
-      cart.splice(index, 1);
+    function updateCart() {
+      cartItems.innerHTML = "";
+
+      if (cart.length === 0) {
+        cartItems.innerHTML = `
+          <div class="cart-empty">
+            Seu carrinho está vazio.
+          </div>
+        `;
+      } else {
+        cart.forEach((item) => {
+          const itemTotal = item.price * item.quantity;
+
+          const itemElement = document.createElement("div");
+          itemElement.className = "cart-item";
+
+          itemElement.innerHTML = `
+            <img src="${item.image}" alt="${item.name}" />
+
+            <div class="cart-item-info">
+              <div class="cart-item-title">${item.name}</div>
+              <div class="cart-item-meta">Tamanho: ${item.size}</div>
+              <div class="cart-item-meta">Preço unitário: ${formatPrice(item.price)}</div>
+
+              <div class="cart-item-bottom">
+                <div class="qty-controls">
+                  <button class="qty-btn" onclick="changeQuantity(${item.cartId}, -1)">−</button>
+                  <span class="qty-value">${item.quantity}</span>
+                  <button class="qty-btn" onclick="changeQuantity(${item.cartId}, 1)">+</button>
+                </div>
+
+                <span class="cart-item-price">${formatPrice(itemTotal)}</span>
+              </div>
+
+              <div>
+                <button class="remove-btn" onclick="removeFromCart(${item.cartId})">
+                  Remover
+                </button>
+              </div>
+            </div>
+          `;
+
+          cartItems.appendChild(itemElement);
+        });
+      }
+
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+      cartSubtotal.textContent = formatPrice(subtotal);
+      cartShipping.textContent = getShippingLabel(subtotal);
+      cartTotal.textContent = formatPrice(subtotal);
+      cartCount.textContent = totalItems;
+
       saveCart();
-      renderCart();
+    }
+
+    function changeQuantity(cartId, change) {
+      const item = cart.find((product) => product.cartId === cartId);
+      if (!item) return;
+
+      item.quantity += change;
+
+      if (item.quantity <= 0) {
+        cart = cart.filter((product) => product.cartId !== cartId);
+      }
+
+      updateCart();
+    }
+
+    function removeFromCart(cartId) {
+      cart = cart.filter((item) => item.cartId !== cartId);
+      updateCart();
     }
 
     function clearCart() {
       cart = [];
-      saveCart();
-      renderCart();
+      updateCart();
     }
 
-    function calculateTotals() {
-      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
-      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-
-      return {
-        totalItems,
-        totalPrice
-      };
+    function openCart() {
+      cartDrawer.classList.add("active");
+      cartOverlay.classList.add("active");
+      document.body.style.overflow = "hidden";
     }
 
-    function renderCart() {
-      cartContainer.innerHTML = "";
-
-      if (cart.length === 0) {
-        cartContainer.innerHTML = `
-          <div class="cart-empty">
-            Seu carrinho está vazio.<br>
-            Adicione produtos para continuar.
-          </div>
-        `;
-      } else {
-        const itemsWrapper = document.createElement("div");
-        itemsWrapper.className = "cart-items";
-
-        cart.forEach((item, index) => {
-          const subtotalItem = item.price * item.quantity;
-
-          const cartItem = document.createElement("div");
-          cartItem.className = "cart-item";
-
-          cartItem.innerHTML = `
-            <div class="cart-item-top">
-              <div>
-                <div class="cart-item-title">${item.name}</div>
-              </div>
-              <button class="cart-item-remove" onclick="removeFromCart(${index})">
-                Remover
-              </button>
-            </div>
-
-            <div class="cart-item-details">
-              Tamanho: ${item.size}<br>
-              Quantidade: ${item.quantity}<br>
-              Valor unitário: ${formatPrice(item.price)}<br>
-              Subtotal: ${formatPrice(subtotalItem)}
-            </div>
-          `;
-
-          itemsWrapper.appendChild(cartItem);
-        });
-
-        cartContainer.appendChild(itemsWrapper);
-      }
-
-      const { totalItems, totalPrice } = calculateTotals();
-
-      cartCount.textContent = totalItems;
-      itemsTotalElement.textContent = totalItems;
-      subtotalElement.textContent = formatPrice(totalPrice);
-      totalElement.textContent = formatPrice(totalPrice);
+    function closeCart() {
+      cartDrawer.classList.remove("active");
+      cartOverlay.classList.remove("active");
+      document.body.style.overflow = "";
     }
 
     function finishOrder() {
@@ -795,35 +1986,41 @@
         return;
       }
 
-      const { totalItems, totalPrice } = calculateTotals();
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      const shippingText = getShippingLabel(subtotal);
 
-      let message = "Olá! Gostaria de fazer este pedido da Boss Clouting:%0A%0A";
+      let message = "Olá! Quero fazer um pedido da Boss Clouting:%0A%0A";
 
-      cart.forEach(item => {
-        message += `• ${item.name}%0A`;
+      cart.forEach((item, index) => {
+        const itemTotal = item.price * item.quantity;
+        message += `${index + 1}. ${item.name}%0A`;
         message += `Tamanho: ${item.size}%0A`;
         message += `Quantidade: ${item.quantity}%0A`;
-        message += `Subtotal: ${formatPrice(item.price * item.quantity)}%0A%0A`;
+        message += `Subtotal do item: ${formatPrice(itemTotal)}%0A%0A`;
       });
 
-      message += `Total de itens: ${totalItems}%0A`;
-      message += `Total do pedido: ${formatPrice(totalPrice)}`;
+      message += `Subtotal do pedido: ${formatPrice(subtotal)}%0A`;
+      message += `Frete: ${shippingText}%0A`;
+      message += `Total: ${formatPrice(subtotal)}%0A%0A`;
+      message += `Aguardo atendimento.`;
 
-      if (WHATSAPP_NUMBER === "61998764427") {
-        alert("Troque o número do WhatsApp no código para o número real da loja.");
-        return;
-      }
-
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank");
+      const url = `https://wa.me/${whatsappNumber}?text=${message}`;
+      window.open(url, "_blank");
     }
 
     searchInput.addEventListener("input", renderProducts);
     categoryFilter.addEventListener("change", renderProducts);
-    clearCartBtn.addEventListener("click", clearCart);
-    finishOrderBtn.addEventListener("click", finishOrder);
+    priceFilter.addEventListener("change", renderProducts);
+    sortFilter.addEventListener("change", renderProducts);
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeCart();
+      }
+    });
 
     renderProducts();
-    renderCart();
+    updateCart();
   </script>
 </body>
-</html> 
+</html>
